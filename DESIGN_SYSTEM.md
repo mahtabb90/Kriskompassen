@@ -202,7 +202,7 @@ KrisKompassen uses an 8pt / 4px base spacing grid consistent with Tailwind CSS c
   `#D7E2EF` acts as the main application content canvas behind cards and page content. The header, desktop navigation and opened mobile menu use clean white surfaces; the fixed mobile menu field uses `amber-300`.
 - **Viewport Safe-Area Insets:**
   Modern mobile screens with rounded corners, notches, and home indicator bars require safe-area handling:
-  - Header: `pt-[env(safe-area-inset-top)]`
+  - Top inset: only the first visible region owns `pt-[env(safe-area-inset-top)]`: the VMA notice while it is shown, otherwise the AI-content disclosure bar (section 6.9). The header never reserves it inside `AppLayout`.
   - Root container: `pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]`
   - Fixed mobile footer: its full-width button owns the padding, using `pb-[max(0.75rem,env(safe-area-inset-bottom))]`, `pl-[max(1rem,env(safe-area-inset-left))]` and `pr-[max(1rem,env(safe-area-inset-right))]`. This keeps the yellow field clickable through its padding. The full-screen menu pads all four edges with the matching insets.
 - **Dynamic Content Offset:**
@@ -786,6 +786,26 @@ To support keyboard and screen-reader navigation, a skip link is provided at the
   labels. All variants remain available regardless of browser install offers, platform detection
   or a dismissed automatic card. The automatic card and backup share `InstallInstructionsContent`;
   no automatic visibility, dismissal or install-button behaviour changes.
+
+### 6.9 AI-Content Disclosure Bar (proposal)
+
+> **Status: proposal awaiting team approval (section 11.1).** Implemented in `AiDisclosureBar`.
+> It reuses existing tokens only.
+
+- **Purpose:** A permanent transparency notice under the EU AI Act: parts of the text are
+  AI-generated and KrisKompassen is not an official source. The exact Swedish text lives in the
+  component.
+- **Placement:** On every route, in normal flow between the sticky VMA notice and the header. It
+  is not sticky, so it scrolls away with the header, never covers an active warning and adds no
+  stacking layer (section 4.4).
+- **Surface:** A full-width `bg-slate-100` band with a `border-slate-200` bottom border. Content
+  follows the `max-w-4xl` shell with `px-4 sm:px-6` and `py-2`; `text-sm` `text-slate-700`.
+  It deliberately avoids VMA, red and amber colours so it never reads as a warning.
+- **Icon:** A 20×20px information circle in `text-blue-900`, `aria-hidden="true"` and
+  `focusable="false"`.
+- **Semantics:** `role="note"`, not a landmark or live region. It has no links, buttons or
+  dismissal and never takes focus.
+- **Safe area:** Owns the top safe-area inset when no VMA notice is shown (section 4.2).
 
 ---
 
