@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import { Outlet, useLocation } from "react-router-dom"
 import { useVmaBanner } from "../hooks/useVmaBanner"
 import { usePwaUpdate } from "../hooks/usePwaUpdate"
+import AiDisclosureBar from "./AiDisclosureBar"
 import BottomNavigation from "./BottomNavigation"
 import Footer from "./Footer"
 import Header from "./Header"
@@ -14,6 +15,9 @@ import type { VmaMessage } from "../types/vma"
 
 /**
  * Provides shared landmarks, navigation spacing and accessible route transitions.
+ *
+ * The AI-content disclosure sits between the VMA notice and the header on every route. It takes
+ * the top safe-area inset whenever no VMA notice is shown, so the header never reserves it.
  *
  * Child pages supply one h1 with id="page-heading" and tabIndex={-1}. Its text sets
  * the document title. Path changes focus that heading and scroll only as needed to
@@ -258,7 +262,8 @@ function AppLayout() {
       <div ref={bannerRef} className="sticky top-0 z-30">
         <VmaBanner {...vma} openMessage={openMessage} />
       </div>
-      <Header reserveTopInset={!noticeVisible} />
+      <AiDisclosureBar reserveTopInset={!noticeVisible} />
+      <Header reserveTopInset={false} />
       <BottomNavigation navigationRef={navigationRef} />
       <MobileMenu footerRef={mobileFooterRef} />
       <main

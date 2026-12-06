@@ -50,6 +50,10 @@ remove articles locally for offline access, and turn on a visible, keyboard-acce
 Losing the internet connection turns the switch on automatically, with an explanation; turning
 it off again is always a manual choice.
 
+A notice at the top of every page states that parts of the app's text are AI-generated and
+that KrisKompassen is not an official source; always follow information from the authorities,
+such as Krisinformation.se.
+
 A banner can display an active public warning from Sveriges Radio across the app's pages.
 If several warnings are active, it shows the most recent message and indicates that others exist.
 Selecting the banner's title opens the full warning with instructions, affected areas, source

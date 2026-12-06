@@ -135,6 +135,40 @@ describe("AppLayout install instructions", () => {
   })
 })
 
+describe("AppLayout AI-content disclosure", () => {
+  const inset = "pt-[env(safe-area-inset-top)]"
+
+  it("sits between the VMA slot and the header and owns the top inset without a notice", async () => {
+    fetchMock.mockResolvedValue(Response.json(feed([])))
+    mountLayout()
+    await screen.findByRole("heading", { name: "Hem" })
+    await waitFor(() => expect(screen.queryByRole("complementary")).toBe(null))
+
+    const note = screen.getByRole("note")
+    const header = screen.getByRole("banner")
+    expect(note.textContent).toContain("AI-genererade")
+    expect(note.previousElementSibling!.getAttribute("class")).toContain("sticky top-0 z-30")
+    expect(note.nextElementSibling).toBe(header)
+    expect(screen.getByRole("main").contains(note)).toBe(false)
+    expect(note.getAttribute("class")).toContain(inset)
+    expect(header.getAttribute("class")).not.toContain("safe-area-inset-top")
+  })
+
+  it("leaves the top inset to an active VMA notice and stays on every route", async () => {
+    fetchMock.mockResolvedValue(Response.json(feed()))
+    mountLayout()
+    await screen.findByRole("heading", { name: info.event })
+
+    const note = screen.getByRole("note")
+    expect(note.getAttribute("class")).not.toContain("safe-area-inset-top")
+    expect(screen.getByRole("banner").getAttribute("class")).not.toContain("safe-area-inset-top")
+
+    fireEvent.click(screen.getByRole("link", { name: "Krisinformation" }))
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Krisinformation" }))
+    expect(screen.getByRole("note")).toBe(note)
+  })
+})
+
 describe("AppLayout VMA integration", () => {
   it("opens the banner message without fetching and returns focus to its trigger on repeated use", async () => {
     fetchMock.mockResolvedValue(Response.json(feed()))
