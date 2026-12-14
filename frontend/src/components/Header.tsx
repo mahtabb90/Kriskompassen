@@ -9,7 +9,8 @@ import ModeToggle from "./ModeToggle"
  *
  * From 48rem the switch and active address align with the content edge, while installation sits
  * beside connectivity status on the same baseline as the address. Below 48rem the mobile menu
- * offers installation instead. Reserves the top device inset when no VMA notice owns it.
+ * offers installation instead. Reserves the top device inset only when it is the first visible
+ * region; in `AppLayout` the VMA notice or the AI-content disclosure above it owns that inset.
  * The install wrapper offsets the button's vertical padding to keep the status row unchanged.
  *
  * @param reserveTopInset Whether the header is the first visible region in the page.
